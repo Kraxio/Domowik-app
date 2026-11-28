@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Domowik — etykieta</title>
+<style>
+  :root { --bg: #f4f6fb; --card: #fff; --text: #14213d; --muted: #5b6475; --primary: #2563eb; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0f1420; --card: #1a2131; --text: #eef2fb; --muted: #a3acbf; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
+         background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .card { max-width: 420px; width: 100%; background: var(--card); border-radius: 20px; padding: 28px 24px;
+          box-shadow: 0 10px 30px rgba(20, 30, 60, .12); text-align: center; }
+  .ico { font-size: 44px; }
+  h1 { font-size: 1.35rem; margin: 10px 0 6px; }
+  .place { font-size: 1.1rem; font-weight: 700; margin: 12px 0; word-break: break-word; }
+  p { color: var(--muted); line-height: 1.5; margin: 8px 0; }
+  .steps { font-weight: 600; color: var(--text); }
+  a.btn { display: inline-block; margin-top: 18px; padding: 13px 22px; border-radius: 12px;
+          background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="ico">🏷️</div>
+  <h1 id="h"></h1>
+  <div class="place" id="place" hidden></div>
+  <p id="t1"></p>
+  <p class="steps" id="t2"></p>
+  <a class="btn" id="btn" href="https://play.google.com/store/apps/details?id=pl.domowik.app"></a>
+</main>
+<script>
+  // Treść etykiety jest po „#" — nie trafia do serwera; tu tylko pokazujemy nazwę miejsca.
+  var L = {
+    pl: ['Etykieta Domowika', 'Ta etykieta pokazuje, co leży w tym miejscu — dane są tylko w telefonie właściciela.', 'Otwórz Domowik → 🔍 → 📷 i zeskanuj etykietę', 'Pobierz Domowik z Google Play'],
+    en: ['Domowik label', "This label shows what is stored here — the data lives only on the owner's phone.", 'Open Domowik → 🔍 → 📷 and scan the label', 'Get Domowik on Google Play'],
+    de: ['Domowik-Etikett', 'Dieses Etikett zeigt, was hier liegt — die Daten sind nur auf dem Handy des Besitzers.', 'Öffne Domowik → 🔍 → 📷 und scanne das Etikett', 'Domowik bei Google Play laden'],
+    fr: ['Étiquette Domowik', 'Cette étiquette indique ce qui est rangé ici — les données sont uniquement sur le téléphone du propriétaire.', 'Ouvrez Domowik → 🔍 → 📷 et scannez l’étiquette', 'Télécharger Domowik sur Google Play'],
+    es: ['Etiqueta de Domowik', 'Esta etiqueta muestra qué hay aquí guardado — los datos están solo en el móvil del propietario.', 'Abre Domowik → 🔍 → 📷 y escanea la etiqueta', 'Descargar Domowik en Google Play'],
+    uk: ['Етикетка Domowik', 'Ця етикетка показує, що тут зберігається — дані лише в телефоні власника.', 'Відкрийте Domowik → 🔍 → 📷 і скануйте етикетку', 'Завантажити Domowik з Google Play'],
+    cs: ['Štítek Domowik', 'Tento štítek ukazuje, co je zde uloženo — data jsou jen v telefonu majitele.', 'Otevřete Domowik → 🔍 → 📷 a naskenujte štítek', 'Stáhnout Domowik z Google Play']
+  };
+  var lang = (navigator.language || 'pl').slice(0, 2).toLowerCase();
+  var x = L[lang] || L.en;
+  document.documentElement.lang = L[lang] ? lang : 'en';
+  document.getElementById('h').textContent = x[0];
+  document.getElementById('t1').textContent = x[1];
+  document.getElementById('t2').textContent = x[2];
+  document.getElementById('btn').textContent = x[3];
+  try {
+    var p = new URLSearchParams(location.hash.slice(1)).get('p');
+    if (p) { var el = document.getElementById('place'); el.textContent = '📦 ' + p; el.hidden = false; }
+  } catch (e) { /* brak */ }
+</script>
+</body>
+</html>
