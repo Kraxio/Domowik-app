@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verblassten Kassenbon lesbar machen: kostenloses Werkzeug</title>
+  <meta name="description" content="Foto eines verblassten Kassenbons auswählen und Druckreste verstärken. Kostenlos, ohne Konto. Das Foto verlässt dein Gerät nicht.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://domowik.dev/de/verblassten-kassenbon-lesen.html">
+  <link rel="alternate" hreflang="pl" href="https://domowik.dev/odczytaj-wyblakly-paragon.html">
+  <link rel="alternate" hreflang="de" href="https://domowik.dev/de/verblassten-kassenbon-lesen.html">
+  <link rel="alternate" hreflang="x-default" href="https://domowik.dev/odczytaj-wyblakly-paragon.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Verblassten Kassenbon lesbar machen: kostenloses Werkzeug">
+  <meta property="og:description" content="Foto eines verblassten Kassenbons auswählen und Druckreste verstärken. Kostenlos, ohne Konto. Das Foto verlässt dein Gerät nicht.">
+  <meta property="og:url" content="https://domowik.dev/de/verblassten-kassenbon-lesen.html">
+  <meta property="og:image" content="https://domowik.dev/og-image.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/style.css?v=20261128">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Verblassten Kassenbon lesbar machen","url":"https://domowik.dev/de/verblassten-kassenbon-lesen.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"de","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+  <style>
+    .tool { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }
+    .tool-brand { color: var(--brand-dark); font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+    .tool h1 { max-width: 20ch; margin: 32px 0 16px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; letter-spacing: -.02em; overflow-wrap: anywhere; }
+    .tool h2 { margin: 48px 0 12px; font-size: 1.5rem; }
+    .tool p { max-width: 68ch; }
+    .tool input[type=file]:focus-visible + .button, .tool input:focus-visible, .tool button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+    .controls { display: grid; gap: 14px; margin: 24px 0; max-width: 520px; }
+    .controls label { display: grid; gap: 4px; color: var(--text-secondary); }
+    .controls input[type=range] { width: 100%; min-height: 32px; accent-color: var(--brand); }
+    .controls .check { display: flex; gap: 10px; align-items: center; min-height: 44px; }
+    .pair { display: grid; gap: 20px; }
+    .pair figure { margin: 0; min-width: 0; }
+    .pair canvas { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+    .pair figcaption { margin-bottom: 6px; font-weight: 600; }
+    .status { color: #b42318; min-height: 1.6em; }
+    #work > p { margin-top: 24px; }
+    [hidden] { display: none !important; }
+    @media (min-width: 700px) { .pair { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+<main class="tool">
+  <a class="tool-brand" href="/de/">Domowik</a>
+  <h1>Verblassten Kassenbon lesbar machen</h1>
+  <p>Wähle ein Foto. Die Seite gleicht die Beleuchtung aus und verstärkt, was vom Druck übrig ist. Das Foto wird nirgendwohin gesendet.</p>
+  <input class="sr-only" type="file" id="file" accept="image/*"><label class="button button-primary" for="file">Foto des Kassenbons wählen</label>
+  <p class="status" id="status" role="status"></p>
+  <div id="work" hidden>
+    <div class="controls">
+      <label>Stärke<input type="range" id="s" min="1" max="20" step="0.5" value="8"></label>
+      <label>Helligkeit des Hintergrunds<input type="range" id="b" min="-60" max="60" value="10"></label>
+      <label>Körnung glätten<input type="range" id="r" min="0" max="4" value="1"></label>
+      <label class="check"><input type="checkbox" id="inv">Umkehren (wenn das Papier dunkel und der Druck heller ist)</label>
+    </div>
+    <div class="pair">
+      <figure><figcaption>Vorher</figcaption><canvas id="src"></canvas></figure>
+      <figure><figcaption>Nachher</figcaption><canvas id="out"></canvas></figure>
+    </div>
+    <p><button type="button" class="button button-primary" id="save">Verbessertes Foto speichern</button></p>
+  </div>
+  <h2>So gelingt ein lesbares Foto</h2>
+  <p>Lege den Bon flach auf einen dunklen Untergrund und beleuchte ihn von der Seite, ohne Blitz. Fotografiere von oben, sodass der Bon das Bild ausfüllt. Ist der Druck sehr schwach, mache mehrere Fotos mit Licht aus verschiedenen Richtungen und probiere jedes aus.</p>
+  <h2>Wann es nicht hilft</h2>
+  <p>Das Werkzeug verstärkt nur, was auf dem Foto ist. Ist der Druck ganz verschwunden, stellt es ihn nicht wieder her und ergänzt nichts. Dann helfen andere Kaufnachweise: Kartenzahlungsbeleg, Kontoauszug, digitaler Bon oder Rechnung. Mehr dazu im Ratgeber über <a href="/blog/de/verblasster-kassenbon.html">verblasste Kassenbons</a>.</p>
+  <h2>Damit der nächste Bon nicht verschwindet</h2>
+  <p>Fotografiere ihn direkt nach dem Kauf. In Domowik speicherst du ihn beim Gegenstand, zusammen mit dem Garantieende, offline und ohne Konto.</p>
+  <a class="button button-secondary" href="https://play.google.com/store/apps/details?id=pl.domowik.app&amp;referrer=utm_source%3Ddomowik.dev%26utm_medium%3Dtool%26utm_campaign%3Dkassenbon">Domowik bei Google Play laden</a>
+</main>
+<script>
+const TXT = {"err":"Diese Datei konnte nicht geöffnet werden. Speichere das Foto als JPG oder PNG und versuche es erneut.","file":"kassenbon-verbessert.png"};
+(() => {
+  const $ = (id) => document.getElementById(id), MAX = 1800;
+  let w = 0, h = 0, gray = null, timer = 0, job = 0;
+  // Box blur in two passes; run time does not depend on r.
+  function pass(a, o, len, count, step, next, r) {
+    for (let j = 0; j < count; j++) {
+      const k = j * next; let sum = 0, n = 0;
+      for (let i = 0; i < Math.min(r, len); i++) { sum += a[k + i * step]; n++; }
+      for (let i = 0; i < len; i++) {
+        if (i + r < len) { sum += a[k + (i + r) * step]; n++; }
+        if (i - r - 1 >= 0) { sum -= a[k + (i - r - 1) * step]; n--; }
+        o[k + i * step] = sum / n;
+      }
+    }
+  }
+  function blur(a, r) {
+    if (r < 1) return a;
+    const t = new Float32Array(a.length), o = new Float32Array(a.length);
+    pass(a, t, w, h, 1, w, r); pass(t, o, h, w, w, 1, r); return o;
+  }
+  function render() {
+    if (!gray) return;
+    const s = +$('s').value, b = +$('b').value, sign = $('inv').checked ? -1 : 1;
+    const bg = blur(gray, Math.max(12, Math.round(w / 45))), fine = blur(gray, +$('r').value);
+    const img = new ImageData(w, h), d = img.data;
+    for (let i = 0; i < gray.length; i++) {
+      d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = 225 + b + (fine[i] - bg[i]) * sign * s; d[i * 4 + 3] = 255;
+    }
+    $('out').width = w; $('out').height = h; $('out').getContext('2d').putImageData(img, 0, 0);
+  }
+  ['s', 'b', 'r', 'inv'].forEach((id) => $(id).addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(render, 60); }));
+  $('file').addEventListener('change', async () => {
+    const f = $('file').files[0]; if (!f) return;
+    const me = ++job, url = URL.createObjectURL(f); $('status').textContent = '';
+    try {
+      const im = new Image(); im.src = url; await im.decode();
+      if (me !== job) return;
+      const k = Math.min(1, MAX / Math.max(im.naturalWidth, im.naturalHeight));
+      w = Math.max(1, Math.round(im.naturalWidth * k)); h = Math.max(1, Math.round(im.naturalHeight * k));
+      const c = $('src'); c.width = w; c.height = h;
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+      const d = x.getImageData(0, 0, w, h).data; gray = new Float32Array(w * h);
+      for (let i = 0; i < gray.length; i++) gray[i] = .3 * d[i * 4] + .59 * d[i * 4 + 1] + .11 * d[i * 4 + 2];
+      $('work').hidden = false; render();
+    } catch { if (me === job) { gray = null; $('work').hidden = true; $('status').textContent = TXT.err; } }
+    finally { URL.revokeObjectURL(url); if (me === job) $('file').value = ''; }
+  });
+  $('save').onclick = () => $('out').toBlob((blob) => {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = TXT.file; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+})();
+</script>
+</body>
+</html>

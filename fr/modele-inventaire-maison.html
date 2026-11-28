@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modèle d’inventaire de maison gratuit, PDF et Excel</title>
+  <meta name="description" content="Remplissez l’inventaire de votre logement, calculez le total, imprimez en PDF ou téléchargez pour Excel. Gratuit, sans compte. Les données restent dans le navigateur.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://domowik.dev/fr/modele-inventaire-maison.html">
+  <link rel="alternate" hreflang="pl" href="https://domowik.dev/spis-majatku-wzor.html">
+  <link rel="alternate" hreflang="de" href="https://domowik.dev/de/hausratliste-vorlage.html">
+  <link rel="alternate" hreflang="fr" href="https://domowik.dev/fr/modele-inventaire-maison.html">
+  <link rel="alternate" hreflang="x-default" href="https://domowik.dev/spis-majatku-wzor.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Modèle d’inventaire de maison gratuit">
+  <meta property="og:description" content="Remplissez dans le navigateur, imprimez en PDF ou téléchargez pour Excel. Sans compte.">
+  <meta property="og:url" content="https://domowik.dev/fr/modele-inventaire-maison.html">
+  <meta property="og:image" content="https://domowik.dev/og-image.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/style.css?v=20261128">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Modèle d’inventaire de maison","url":"https://domowik.dev/fr/modele-inventaire-maison.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"fr","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}</script>
+  <style>
+    .tool { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+    .tool-brand { color: var(--brand-dark); font-weight: 700; font-size: 1.2rem; text-decoration: none; }
+    .tool h1 { max-width: 22ch; margin: 32px 0 16px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.12; letter-spacing: -.02em; }
+    .tool h2 { margin: 48px 0 12px; font-size: 1.5rem; }
+    .tool p { max-width: 68ch; }
+    .who { display: grid; gap: 16px; margin: 24px 0; }
+    .tool label { display: block; color: var(--text-secondary); font-size: .95rem; }
+    .tool input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #8b93a3; border-radius: 6px; font: inherit; color: var(--text); background: #fff; }
+    .tool input:focus-visible, .tool button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+    .tool table { width: 100%; border-collapse: collapse; }
+    .tool th { text-align: left; padding: 8px 6px; color: var(--text-secondary); }
+    .tool td { padding: 4px; vertical-align: top; }
+    .tool [data-k="n"] { min-width: 180px; }
+    .total { display: flex; justify-content: space-between; gap: 16px; padding: 18px 6px; border-top: 2px solid var(--text); font-size: 1.3rem; font-weight: 700; }
+    .tool-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 8px 0; }
+    .tool .del { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--text-secondary); font-size: 1.3rem; cursor: pointer; }
+    .tool .status { min-height: 1.6em; color: #b42318; }
+    @media (min-width: 700px) { .who { grid-template-columns: 1fr 1fr 180px; } }
+    @media (max-width: 760px) {
+      .tool thead { display: none; }
+      .tool tr { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 0; border-bottom: 1px solid var(--border); }
+      .tool td::before { content: attr(data-l); color: var(--text-secondary); font-size: .9rem; }
+      .tool td:first-child { grid-column: 1 / -1; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      .tool { max-width: none; padding: 0; }
+      .tool h1 { font-size: 20pt; margin: 0 0 8pt; }
+      .tool thead { display: table-header-group; }
+      .tool tr { display: table-row; break-inside: avoid; }
+      .tool td { display: table-cell; border-bottom: 1px solid #999; }
+      .tool td::before { content: none; }
+      .tool input { border: 0; padding: 2px; min-height: 0; font-size: 9pt; }
+      .tool [data-k="n"] { min-width: 0; }
+      .tool td:last-child, .tool th:last-child { display: none; }
+      .who { grid-template-columns: 1fr 1fr 1fr; }
+      .tool tr.empty { display: none; }
+      .tool td input, .who input { display: none; }
+      .tool td::after, .who label::after { content: attr(data-v); color: #000; font-size: 9pt; overflow-wrap: anywhere; }
+      .who label::after { display: block; }
+      .tool h1 { max-width: none; }
+      .tool th { font-size: 9pt; }
+    }
+  </style>
+</head>
+<body>
+<main class="tool">
+  <a class="tool-brand no-print" href="/fr/">Domowik</a>
+  <h1>Inventaire de maison pour l’assurance</h1>
+  <p class="no-print">Saisissez vos biens, le total se calcule tout seul. Imprimez la liste, enregistrez-la en PDF ou téléchargez-la pour Excel. Les données restent dans ce navigateur et ne sont envoyées nulle part.</p>
+  <div class="who">
+    <label>Propriétaire<input id="owner" autocomplete="name"></label>
+    <label>Adresse<input id="address" autocomplete="street-address"></label>
+    <label>Date de l’inventaire<input id="date" type="date"></label>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Objet</th><th scope="col">Pièce</th><th scope="col">N° de série</th><th scope="col">Date d’achat</th><th scope="col">Quantité</th><th scope="col">Valeur unitaire (€)</th><th><span class="sr-only">Supprimer</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="total"><span>Total</span><output id="sum" aria-live="polite">0,00 €</output></div>
+  <p class="status no-print" id="status" role="status"></p>
+  <div class="tool-actions no-print">
+    <button type="button" class="button button-secondary" id="add">Ajouter un objet</button>
+    <button type="button" class="button button-primary" id="print">Imprimer ou enregistrer en PDF</button>
+    <button type="button" class="button button-secondary" id="csv">Télécharger pour Excel (CSV)</button>
+    <button type="button" class="button button-secondary" id="clear">Effacer</button>
+  </div>
+  <section class="no-print">
+    <h2>Que mettre dans l’inventaire</h2>
+    <p>Commencez par les objets chers et faciles à emporter : électronique, bijoux, vélos et outils. Passez ensuite de pièce en pièce, cave et garage compris. Notez le numéro de série des appareils : il distingue votre exemplaire des autres.</p>
+    <h2>Quelle valeur indiquer</h2>
+    <p>Vérifiez dans votre contrat si l’indemnisation se fait en valeur à neuf (coût d’un bien neuf équivalent) ou en valeur d’usage (vétusté déduite). Appliquez la même règle à tous les biens. Gardez aussi photos et tickets.</p>
+    <h2>Où conserver l’inventaire</h2>
+    <p>Gardez une copie hors du logement, par exemple chez un proche. Un inventaire conservé uniquement chez vous peut disparaître avec vos biens. Voir aussi <a href="/blog/fr/spis-majatku-wlamanie-zalanie.html">comment se préparer à un cambriolage ou un dégât des eaux</a>.</p>
+    <h2>Vous préférez le faire avec le téléphone ?</h2>
+    <p>Dans Domowik, ajoutez photos et ticket, scannez le code-barres et recevez un rappel avant la fin de garantie. Jusqu’à 20 objets gratuits, hors ligne et sans compte.</p>
+    <a class="button button-primary" href="https://play.google.com/store/apps/details?id=pl.domowik.app&amp;referrer=utm_source%3Ddomowik.dev%26utm_medium%3Dtool%26utm_campaign%3Dinventaire">Télécharger Domowik sur Google Play</a>
+  </section>
+</main>
+<script>
+(() => {
+  const KEY = 'domowik-inventaire', $ = (id) => document.getElementById(id), rows = $('rows');
+  const COLS = [['n', 'Objet', 'text'], ['r', 'Pièce', 'text'], ['s', 'N° de série', 'text'], ['d', 'Date d’achat', 'date'], ['q', 'Quantité', 'number'], ['v', 'Valeur unitaire (€)', 'text']];
+  const num = (x) => { let s = String(x).replace(/[^\d.,]/g, ''); if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ''); const v = Number(s); return Number.isFinite(v) ? v : 0; };
+  const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const get = (tr) => Object.fromEntries([...tr.querySelectorAll('input')].map((i) => [i.dataset.k, i.value.trim()]));
+  const all = () => [...rows.children].map(get);
+  const used = () => all().filter((x) => x.n || x.v);
+  function update() {
+    const cents = used().reduce((a, x) => a + Math.round(num(x.v) * 100) * (x.q === '' ? 1 : Math.max(0, Number(x.q) || 0)), 0);
+    $('sum').textContent = (cents / 100).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+    [...rows.children].forEach((tr) => { const x = get(tr); tr.classList.toggle('empty', !x.n && !x.v); });
+    document.querySelectorAll('.tool td input, .who input').forEach((i) => { i.parentElement.dataset.v = i.type === 'date' ? i.value.split('-').reverse().join('.') : i.value; });
+    $('status').textContent = '';
+    try { localStorage.setItem(KEY, JSON.stringify({ o: $('owner').value, a: $('address').value, d: $('date').value, rows: all() })); }
+    catch { $('status').textContent = 'Le navigateur ne peut pas enregistrer la liste. Imprimez-la ou téléchargez-la avant de fermer la page.'; }
+  }
+  function addRow(x = {}) {
+    const tr = document.createElement('tr');
+    for (const [k, label, type] of COLS) {
+      const td = document.createElement('td'), i = document.createElement('input');
+      td.dataset.l = label; i.dataset.k = k; i.type = type; i.setAttribute('aria-label', label);
+      if (k === 'q') { i.min = '0'; i.step = '1'; } if (k === 'v') i.inputMode = 'decimal';
+      i.value = x[k] ?? (k === 'q' ? '1' : ''); td.append(i); tr.append(td);
+    }
+    const td = document.createElement('td'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'del'; b.textContent = '×'; b.setAttribute('aria-label', 'Supprimer l’objet');
+    b.onclick = () => { tr.remove(); if (!rows.children.length) addRow(); update(); };
+    td.append(b); tr.append(td); rows.append(tr); return tr;
+  }
+  function blank() { rows.replaceChildren(); for (let i = 0; i < 4; i++) addRow(); }
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch { /* no saved list */ }
+  $('owner').value = saved?.o || ''; $('address').value = saved?.a || ''; $('date').value = saved?.d || today();
+  if (Array.isArray(saved?.rows) && saved.rows.length) saved.rows.forEach(addRow); else blank();
+  document.querySelector('.tool').addEventListener('input', update);
+  $('add').onclick = () => { addRow().querySelector('input').focus(); update(); };
+  $('print').onclick = () => print();
+  $('clear').onclick = () => { if (confirm('Effacer toute la liste ? Cette action est irréversible.')) { $('owner').value = $('address').value = ''; $('date').value = today(); blank(); update(); } };
+  $('csv').onclick = () => {
+    const c = (v) => { v = String(v ?? ''); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+    const list = [COLS.map((x) => x[1]), ...used().map((x) => [x.n, x.r, x.s, x.d, x.q || '1', num(x.v).toFixed(2).replace('.', ',')])];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + list.map((r) => r.map(c).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = 'inventaire-maison.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  update();
+})();
+</script>
+</body>
+</html>
