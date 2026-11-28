@@ -366,3 +366,11 @@ document.querySelectorAll('.video-embed [data-yt-play]').forEach((btn) => {
   }, { threshold: 0, rootMargin: '-60px 0px 0px 0px' });
   io.observe(hero);
 })();
+
+// Kartony z etykietami QR: otwarty jest zawsze jeden.
+document.querySelectorAll('[data-boxes] .box').forEach((box, _, all) => {
+  box.addEventListener('click', () => all.forEach((b) => {
+    b.classList.toggle('is-open', b === box);
+    b.setAttribute('aria-expanded', String(b === box));
+  }));
+});
